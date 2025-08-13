@@ -1,0 +1,554 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #e5ddd5;
+  }
+  
+  .app-container {
+    display: flex;
+    width: 90%;
+    height: 90vh;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  }
+  
+  /* Sidebar improvements */
+  .sidebar {
+    width: 25%;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #ccc;
+  }
+  
+  .sidebar-header {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f0f0f0;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #666;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.2s;
+  }
+  
+  .icon-btn:hover {
+    background-color: #e0e0e0;
+  }
+  
+  .search-container {
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .search-container input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 14px;
+    background: #f5f5f5;
+  }
+  
+  .contacts-list {
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+  
+  .contact {
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s;
+  }
+  
+  .contact:hover {
+    background-color: #f9f9f9;
+  }
+  
+  .contact img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .contact-info h4 {
+    margin-bottom: 3px;
+    color: #111;
+    font-size: 15px;
+  }
+  
+  .contact-info p {
+    color: #666;
+    font-size: 13px;
+  }
+  
+  /* Chat area improvements */
+  .chat-area {
+    flex-grow: 1;
+    background-color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .chat-header {
+    padding: 12px 20px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .chat-partner img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .chat-messages {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-image: url('chat-bg.png');
+    background-size: cover;
+  }
+  
+  .message {
+    position: relative;
+    max-width: 75%;
+    padding: 12px 18px;
+    margin: 8px 0;
+    border-radius: 18px;
+    word-wrap: break-word;
+    animation: messageAppear 0.3s ease-out;
+  }
+  
+  @keyframes messageAppear {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  
+  .message.sent {
+    align-self: flex-end;
+    background-color: #dcf8c6;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+  }
+  
+  .message.received {
+    align-self: flex-start;
+    background-color: #ffffff;
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+  }
+  
+  .message-time {
+    font-size: 0.7em;
+    color: #666;
+    text-align: right;
+    margin-top: 8px;
+    opacity: 0.8;
+  }
+  
+  .message-content {
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+  
+  /* Full-width chat input */
+  .chat-input {
+    padding: 15px 20px;
+    display: flex;
+    gap: 15px;
+    background-color: #ffffff;
+    border-top: 1px solid #ccc;
+  }
+  
+  .chat-input input {
+    flex-grow: 1;
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 15px;
+    width: 100%;
+  }
+  
+  .chat-input button {
+    padding: 12px 25px;
+    background-color: #009688;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  
+  .chat-input button:hover {
+    background-color: #00796b;
+  }
+  
+  .empty-chat {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+  }
+  
+  .empty-chat i {
+    font-size: 64px;
+    margin-bottom: 15px;
+    opacity: 0.6;
+  }
+  
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+  }
+  
+  .modal-content {
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 25px;
+    border: none;
+    width: 350px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+  
+  .close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .close:hover {
+    color: #777;
+  }
+  
+  .active-chat {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+  }
+  
+  .typing-indicator {
+    font-style: italic;
+    color: #666;
+    font-size: 0.85em;
+    margin-left: 15px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  
+  .typing-indicator.active {
+    opacity: 1;
+  }
+  
+  #contact-error {
+    color: #e74c3c;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .app-container {
+      width: 100%;
+      height: 100vh;
+      border-radius: 0;
+    }
+  
+    .sidebar {
+      width: 100%;
+    }
+  
+    .message {
+      max-width: 85%;
+    }
+  
+    .chat-input {
+      padding: 12px 15px;
+      gap: 10px;
+    }
+  
+    .chat-input button {
+      padding: 10px 20px;
+    }
+  }
+  /* Add to your CSS file */
+.chat-messages {
+    background: #fafafa;
+    padding: 15px 10px;
+    gap: 4px;
+  }
+  
+  .message {
+    max-width: 75%;
+    padding: 8px 12px;
+    margin: 4px 0;
+    border-radius: 18px;
+    font-size: 14px;
+    position: relative;
+    animation: messageAppear 0.3s ease-out;
+  }
+  
+  @keyframes messageAppear {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  
+  .message.outgoing {
+    background: #0095f6;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+  }
+  
+  .message.incoming {
+    background: #ffffff;
+    color: #262626;
+    margin-right: auto;
+    border: 1px solid #dbdbdb;
+    border-bottom-left-radius: 4px;
+  }
+  
+  /* Instagram-style message pointers */
+  .message.outgoing::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    border-left-color: #0095f6;
+    border-bottom-color: #0095f6;
+  }
+  
+  .message.incoming::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+  }
+  
+  .message-time {
+    font-size: 0.65em;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: right;
+    margin-top: 4px;
+  }
+  
+  .message.incoming .message-time {
+    color: rgba(0, 0, 0, 0.4);
+  }
+  
+  .message-actions {
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    gap: 8px;
+    background: white;
+    padding: 6px;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .message:hover .message-actions {
+    display: flex;
+  }
+  
+  .message-actions button {
+    padding: 4px;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .message-actions button:hover {
+    background: #f8f9fa;
+  }
+  
+  /* Instagram-style input */
+  .message-input {
+    padding: 10px 16px;
+    background: #ffffff;
+    border-top: 1px solid #dbdbdb;
+  }
+  
+  .message-input input {
+    flex-grow: 1;
+    padding: 12px 20px;
+    border: 1px solid #dbdbdb;
+    border-radius: 22px;
+    font-size: 14px;
+    background: #f8f9fa;
+  }
+  
+  #send-btn {
+    background: #0095f6;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 22px;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+  
+  #send-btn:hover {
+    opacity: 0.9;
+  }
+  
+  /* Typing indicator animation */
+  .typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #8e8e8e;
+    font-size: 0.8em;
+  }
+  
+  .typing-dot {
+    width: 4px;
+    height: 4px;
+    background: #8e8e8e;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+  }
+  
+  @keyframes typing {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  
+  @media (max-width: 768px) {
+    .message {
+      max-width: 85%;
+    }
+  }
+  /* Update message styles */
+.message {
+    position: relative;
+    max-width: 75%;
+    padding: 12px 45px 12px 15px; /* Right padding for actions */
+    margin: 4px 0;
+    border-radius: 18px;
+    font-size: 14px;
+    animation: messageAppear 0.3s ease-out;
+    word-break: break-word;
+  }
+  
+  /* Message actions positioning */
+  .message-actions {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .message.outgoing .message-actions {
+    background: rgba(0, 149, 246, 0.9);
+  }
+  
+  .message:hover .message-actions {
+    display: flex;
+  }
+  
+  /* Keep existing Instagram styles */
+  .message.outgoing {
+    background: #0095f6;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+  }
+  
+  .message.incoming {
+    background: #ffffff;
+    color: #262626;
+    margin-right: auto;
+    border: 1px solid #dbdbdb;
+    border-bottom-left-radius: 4px;
+  }
+  
+  /* Ensure message content visibility */
+  .message-content {
+    position: relative;
+    z-index: 1;
+    padding-right: 10px; /* Space for actions */
+  }
+  
+  .message-time {
+    position: relative;
+    z-index: 1;
+  }

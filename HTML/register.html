@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ChatsApp</title>
+    <link rel="icon" href="../Images/chatlo.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script>
+        function validateRegistration(event) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const errorMessage = document.getElementById('error-message');
+
+            // Check if the passwords match
+            if (password !== confirmPassword) {
+                errorMessage.textContent = 'Passwords do not match!';
+                event.preventDefault(); // Prevent form submission
+                return false;
+            }
+
+            // Check if the password is strong enough (example: at least 8 characters)
+            if (password.length < 8) {
+                errorMessage.textContent = 'Password must be at least 8 characters long!';
+                event.preventDefault(); // Prevent form submission
+                return false;
+            }
+
+            // If everything is fine, clear error message
+            errorMessage.textContent = '';
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <div class="logo-container">
+            <img src="../Images/chatlo.jpg" alt="ChatsApp Logo">
+            <h1>ChatsApp</h1>
+        </div>
+        <nav>
+            <ul class="menu">
+                <li><a href="main1.html">Features</a></li>
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="login.html" class="login">Log in</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="container">
+        <center><h2>Register</h2></center>
+        <form action="/register" method="post" id="registerForm" onsubmit="return validateRegistration(event)">
+
+            <!-- Name -->
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="username" placeholder="Enter your name" required>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                <div id="error-message" class="error"></div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="gender-options">
+                    <label>
+                        <input type="radio" name="gender" value="male" required> Male
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="female" required> Female
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="other" required> Other
+                    </label>
+                </div>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" id="terms" name="terms" required>
+                    I agree to the <a href="#" target="_blank">Terms and Conditions</a>
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit">Register</button>
+
+            <!-- Login Link -->
+            <div class="toggle-link">
+                <p>Already have an account? <a href="login.html">Login</a></p>
+            </div>
+        </form>
+        <p id="message"></p>
+    </div>
+</body>
+</html>
